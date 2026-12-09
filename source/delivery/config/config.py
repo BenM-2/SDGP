@@ -33,10 +33,25 @@ You can read values with dotted keys::
     config.require("db.port")            # 5432, or raises ConfigError
     config.get("legacy.paths.logs")      # "/var/log"
 
+Changing and saving settings
+----------------------------
+::
+
+    config.set("db.port", 5433)    # changes the in-memory copy only
+    config.save()                  # writes db.toml back to disk
+
+``set`` only changes memory. ``save`` writes just the files that were
+changed, and writes each one safely: a temporary file is written first and
+then swapped in, so a crash mid-save cannot leave a half-written config file.
+
+Saving rebuilds a file from the loaded data, so **comments and formatting in
+that file are lost**. Writing TOML needs the third-party ``tomli-w`` package
+(``pip install tomli-w``); JSON and INI need nothing extra.
+
 Adding a new file format
 ------------------------
-Subclass ``ConfigBackend``, set ``extensions``, implement ``load``, then
-register it::
+Subclass ``ConfigBackend``, set ``extensions``, implement ``load`` (and
+``dump`` if the format should be saveable), then register it::
 
     class YamlBackend(ConfigBackend):
         extensions = (".yaml", ".yml")
@@ -113,6 +128,21 @@ class ConfigBackend(ABC):
                 in a ``ConfigError`` that includes the file name.
         """
 
+    def dump(self, path: Path, data: ConfigData) -> None:
+        """Write ``data`` to ``path`` in this backend's format.
+
+        Optional. Backends that cannot write can leave this alone, and
+        ``Config.save`` will report that the format does not support saving.
+
+        Args:
+            path: File to write. Any existing content is overwritten.
+            data: The contents to write.
+
+        Raises:
+            NotImplementedError: If this backend does not support writing.
+        """
+        raise NotImplementedError(f"{type(self).__name__} does not support saving")
+
 
 class JsonBackend(ConfigBackend):
     """Reads ``.json`` files. The top level of the file must be an object."""
@@ -127,6 +157,11 @@ class JsonBackend(ConfigBackend):
             raise ValueError("top level of a JSON config must be an object ({...})")
         return data
 
+    def dump(self, path: Path, data: ConfigData) -> None:
+        with path.open("w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4)
+            file.write("\n")
+
 
 class TomlBackend(ConfigBackend):
     """Reads ``.toml`` files."""
@@ -137,6 +172,18 @@ class TomlBackend(ConfigBackend):
         # tomllib requires the file to be opened in binary mode.
         with path.open("rb") as file:
             return tomllib.load(file)
+
+    def dump(self, path: Path, data: ConfigData) -> None:
+        # tomllib can only read, so writing needs the tomli-w package.
+        try:
+            import tomli_w
+        except ImportError as error:
+            raise ImportError(
+                "Saving TOML needs the 'tomli-w' package: pip install tomli-w"
+            ) from error
+
+        with path.open("wb") as file:
+            tomli_w.dump(data, file)
 
 
 class IniBackend(ConfigBackend):
@@ -155,6 +202,33 @@ class IniBackend(ConfigBackend):
         parser.read(path, encoding="utf-8")
 
         return {name: dict(parser[name]) for name in parser.sections()}
+
+    def dump(self, path: Path, data: ConfigData) -> None:
+        parser = configparser.ConfigParser(interpolation=None)
+
+        for section, values in data.items():
+            if not isinstance(values, dict):
+                raise ValueError(
+                    f"'{section}' must be a [section] of key = value pairs"
+                )
+            parser[section] = {
+                key: self._to_text(section, key, value)
+                for key, value in values.items()
+            }
+
+        with path.open("w", encoding="utf-8") as file:
+            parser.write(file)
+
+    @staticmethod
+    def _to_text(section: str, key: str, value: Any) -> str:
+        """Convert a value to the string that INI stores."""
+        if isinstance(value, bool):
+            return "true" if value else "false"
+        if isinstance(value, (str, int, float)):
+            return str(value)
+        raise ValueError(
+            f"[{section}] {key}: INI can only store text, numbers and booleans"
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -194,6 +268,12 @@ class Config:
         # Parsed contents, keyed by file name: {"db": {...}, "app": {...}}
         self._data: ConfigData = {}
 
+        # Which file each namespace came from: {"db": Path("config/db.toml")}
+        self._sources: dict[str, Path] = {}
+
+        # Namespaces changed with set() that have not been saved yet.
+        self._dirty: set[str] = set()
+
         if backends is None:
             backends = [JsonBackend(), TomlBackend(), IniBackend()]
         for backend in backends:
@@ -219,7 +299,8 @@ class Config:
         """Read every supported file in the directory.
 
         Files with unsupported extensions, and sub-directories, are ignored.
-        Calling this again re-reads everything from disk (useful for reloads).
+        Calling this again re-reads everything from disk (useful for reloads)
+        and discards any changes made with ``set()`` that were not saved.
 
         Returns:
             ``self``, so you can write ``Config("config/").load()``.
@@ -233,6 +314,7 @@ class Config:
             raise ConfigError(f"Config directory not found: {self.directory}")
 
         loaded: ConfigData = {}
+        sources: dict[str, Path] = {}
 
         for path in sorted(self.directory.iterdir()):
             backend = self._find_backend(path)
@@ -247,10 +329,13 @@ class Config:
                 )
 
             loaded[namespace] = self._read_file(backend, path)
+            sources[namespace] = path
 
         # Only replace the old data once everything loaded successfully, so a
         # failed reload never leaves a half-updated config.
         self._data = loaded
+        self._sources = sources
+        self._dirty.clear()
         return self
 
     def _find_backend(self, path: Path) -> ConfigBackend | None:
@@ -314,6 +399,95 @@ class Config:
         if value is _MISSING:
             raise ConfigError(f"Missing required config key: '{key}'")
         return value
+
+    # -- changing and saving values ---------------------------------------- #
+
+    def set(self, key: str, value: Any) -> None:
+        """Change a value in memory. Call ``save()`` to write it to disk.
+
+        Uses the same dotted keys as ``get``. Missing levels below the file
+        name are created, so ``set("db.pool.size", 5)`` works even if
+        ``pool`` does not exist yet. The file itself must already exist
+        (it must have been found by ``load()``).
+
+        Always change values through ``set``. Editing a dict returned by
+        ``get`` would not be noticed by ``save``.
+
+        Args:
+            key: Dotted path, e.g. ``"db.port"``.
+            value: The new value.
+
+        Raises:
+            ConfigError: If the file part of the key is unknown, the key is
+                only a file name, or the path runs through a value that is
+                not a section (e.g. ``"db.port.x"`` when ``port`` is a number).
+        """
+        namespace, *path_parts = key.split(".")
+
+        if namespace not in self._data:
+            known = ", ".join(self._data) or "none"
+            raise ConfigError(
+                f"Unknown config file '{namespace}'. Loaded files: {known}"
+            )
+        if not path_parts:
+            raise ConfigError(f"Cannot replace a whole file; use '{namespace}.<key>'")
+
+        *parents, last = path_parts
+        node: Any = self._data[namespace]
+
+        for part in parents:
+            node = node.setdefault(part, {})
+            if not isinstance(node, dict):
+                raise ConfigError(f"Cannot set '{key}': '{part}' is not a section")
+
+        node[last] = value
+        self._dirty.add(namespace)
+
+    @property
+    def has_unsaved_changes(self) -> bool:
+        """``True`` if ``set()`` has changed something that ``save()`` has not written."""
+        return bool(self._dirty)
+
+    def save(self) -> list[Path]:
+        """Write every changed file back to disk.
+
+        Only files modified with ``set()`` are written; untouched files are
+        left exactly as they are. Each file is rebuilt from the loaded data,
+        so comments and formatting in it are lost.
+
+        Each file is written to a temporary ``<name>.tmp`` file first and then
+        swapped into place, so a failure never leaves a half-written config.
+        If one file fails, files already saved stay saved and the rest remain
+        unsaved, so you can fix the problem and call ``save()`` again.
+
+        Returns:
+            The paths of the files that were written.
+
+        Raises:
+            ConfigError: If a file cannot be written, or its format does not
+                support saving.
+        """
+        written: list[Path] = []
+
+        for namespace in sorted(self._dirty):
+            path = self._sources[namespace]
+            self._write_file(path, self._data[namespace])
+            self._dirty.discard(namespace)
+            written.append(path)
+
+        return written
+
+    def _write_file(self, path: Path, data: ConfigData) -> None:
+        """Write one file via a temporary file, adding the name to any error."""
+        backend = self._backends_by_extension[path.suffix.lower()]
+        temp_path = path.with_name(path.name + ".tmp")
+
+        try:
+            backend.dump(temp_path, data)
+            temp_path.replace(path)
+        except Exception as error:
+            temp_path.unlink(missing_ok=True)
+            raise ConfigError(f"Could not save {path}: {error}") from error
 
     def __repr__(self) -> str:
         files = ", ".join(self._data) or "nothing loaded"
