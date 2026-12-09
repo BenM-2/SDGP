@@ -105,7 +105,7 @@ class CallbackHandler(logging.Handler):
 def setup_logging(
     log_file: str | Path = "delivery.log",
     level: int = logging.DEBUG,
-    console_level: int = logging.INFO,
+    console_level: int = logging.ERROR,
 ) -> logging.Logger:
     """Configure the parent logger with the file and stdout outputs.
 
@@ -157,8 +157,8 @@ def add_gui_handler(callback: Callable[[str], None], level: int = logging.INFO) 
 
     Note:
         If logs can be produced from worker threads, ``callback`` must be
-        thread safe. For Qt, emit a signal from the callback. For Tkinter,
-        put the line on a ``queue.Queue`` and read it with ``after()``.
+        thread safe.For Tkinter put the line on a ``queue.Queue`` and,
+        read it with ``after()``.
 
     Args:
         callback: Function that receives one formatted log line, for example
