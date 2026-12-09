@@ -7,17 +7,15 @@
 from . import *
 from .gui import gui
 
-from configparser import ConfigParser
-
-    #  Initialse Config
-config = ConfigParser()
-print(config.read("config.ini"))
-config.sections()
-print(f"version = {config['VERSION']["version"]}")
 
 
 if __name__ == "__main__":
+    # setup logging (error tracking from here)
+
+    # Init Config options
+
     # Gui start
-    app = gui.Gui(responsive_window=True)
-    app.mainloop()
+    # app = gui.Gui(responsive_window=True,config=config)
+    # app.mainloop()
+    print("1")
 
