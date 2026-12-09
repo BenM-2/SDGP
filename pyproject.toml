@@ -9,6 +9,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "zeep>=4.3.3",
+    "tomli-w>=1.2.0",
 ]
 
 [dependency-groups]
