@@ -1,8 +1,8 @@
 """
-@Author:        Ben Marples, George Dawson
-@Date:          09/12/2026
-@Name:          main.py
-@Description:   Entry point for the package
+:Author:        Ben Marples, George Dawson
+:Date:          09/12/2026
+:Name:          main.py
+:Description:   Entry point for the package
 """
 from . import *
 from .gui import gui

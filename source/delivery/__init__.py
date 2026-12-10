@@ -1,8 +1,8 @@
 """
-@Author:        George Dawson
-@Date:          13/11/2026
-@Name:          __init__.py
-@Description:   This file serves as the initialization module for the delivery package.
+:Author:        George Dawson
+:Date:          13/11/2026
+:Name:          __init__.py
+:Description:   This file serves as the initialization module for the delivery package.
 """
 
 # Errors
