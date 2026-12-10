@@ -45,3 +45,30 @@ jobs:
 
       - name: Run tests
         run: ${{ matrix.python }} -m pytest
+
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The setup scripts expect uv to already be on PATH
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+
+      - name: Run setup script
+        run: bash setup_ubuntu.sh
+
+      - name: Build docs
+        run: .venv/bin/python -m sphinx -W --keep-going -b html -d docs/build/doctrees docs/source wiki
+
+      - name: Upload built docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: wiki/
