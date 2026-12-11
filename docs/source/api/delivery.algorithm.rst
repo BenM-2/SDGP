@@ -3,6 +3,7 @@ delivery.algorithm package
 
 .. automodule:: delivery.algorithm
    :members:
+   :ignore-module-all:
    :show-inheritance:
    :undoc-members:
 

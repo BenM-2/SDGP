@@ -3,6 +3,7 @@ delivery.errors package
 
 .. automodule:: delivery.errors
    :members:
+   :ignore-module-all:
    :show-inheritance:
    :undoc-members:
 

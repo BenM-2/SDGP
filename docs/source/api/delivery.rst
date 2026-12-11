@@ -3,6 +3,7 @@ delivery package
 
 .. automodule:: delivery
    :members:
+   :ignore-module-all:
    :show-inheritance:
    :undoc-members:
 

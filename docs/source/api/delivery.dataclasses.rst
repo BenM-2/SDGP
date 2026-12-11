@@ -3,6 +3,7 @@ delivery.dataclasses package
 
 .. automodule:: delivery.dataclasses
    :members:
+   :ignore-module-all:
    :show-inheritance:
    :undoc-members:
 
