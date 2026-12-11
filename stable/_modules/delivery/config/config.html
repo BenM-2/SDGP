@@ -1,0 +1,884 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>delivery.config.config - SDGP Delivery documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">SDGP Delivery  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">SDGP Delivery  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-tree" style="padding: 0 var(--sidebar-item-spacing-horizontal);">
+  <label for="version-select" style="font-size: var(--font-size--small);">Version</label>
+  <select id="version-select" style="width: 100%;" data-current="stable">
+    <option>stable</option>
+  </select>
+</div>
+<script>
+  (function () {
+    var select = document.getElementById("version-select");
+    var current = select.dataset.current;
+    var page = "_modules/delivery/config/config.html";
+
+    fetch("https://benm-2.github.io/SDGP/switcher.json")
+      .then(function (r) { return r.json(); })
+      .then(function (entries) {
+        select.innerHTML = "";
+        entries.forEach(function (e) {
+          var opt = document.createElement("option");
+          opt.value = e.url;
+          opt.textContent = e.name;
+          opt.dataset.version = e.version;
+          if (e.version === current) opt.selected = true;
+          select.appendChild(opt);
+        });
+      })
+      .catch(function () { /* leave the single static option */ });
+
+    select.addEventListener("change", function () {
+      var base = select.value;
+      // Try to stay on the same page in the other version, else go to its front page
+      fetch(base + page, { method: "HEAD" })
+        .then(function (r) { window.location.href = r.ok ? base + page : base; })
+        .catch(function () { window.location.href = base; });
+    });
+  })();
+</script><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/delivery.html">delivery package</a><input aria-label="Toggle navigation of delivery package" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.algorithm.html">delivery.algorithm package</a><input aria-label="Toggle navigation of delivery.algorithm package" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.algorithm.algorithm.html">delivery.algorithm.algorithm module</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.config.html">delivery.config package</a><input aria-label="Toggle navigation of delivery.config package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.config.config.html">delivery.config.config module</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.dataclasses.html">delivery.dataclasses package</a><input aria-label="Toggle navigation of delivery.dataclasses package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.dataclasses.algorithm_dc.html">delivery.dataclasses.algorithm_dc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.dataclasses.gui_dc.html">delivery.dataclasses.gui_dc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.dataclasses.io_dc.html">delivery.dataclasses.io_dc module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/delivery.delivery_parsing.html">delivery.delivery_parsing package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.errors.html">delivery.errors package</a><input aria-label="Toggle navigation of delivery.errors package" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.errors.errors.html">delivery.errors.errors module</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.gui.html">delivery.gui package</a><input aria-label="Toggle navigation of delivery.gui package" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.gui.gui.html">delivery.gui.gui module</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/delivery.logs.html">delivery.logs package</a><input aria-label="Toggle navigation of delivery.logs package" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/delivery.logs.logger.html">delivery.logs.logger module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/delivery.route_parsing.html">delivery.route_parsing package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/delivery.main.html">delivery.main module</a></li>
+</ul>
+</li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for delivery.config.config</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Configuration loading for the project.</span>
+
+<span class="sd">This module reads every supported config file in a directory and exposes the</span>
+<span class="sd">values through one simple interface, regardless of the file format.</span>
+
+<span class="sd">How it works</span>
+<span class="sd">------------</span>
+<span class="sd">1. A *backend* knows how to read ONE file format (JSON, TOML, INI) and turn it</span>
+<span class="sd">   into a plain Python dict.</span>
+<span class="sd">2. The ``Config`` class scans a directory, picks the right backend for each</span>
+<span class="sd">   file based on its extension, and stores the result.</span>
+<span class="sd">3. Each file's name (without extension) becomes a top-level "namespace", so</span>
+<span class="sd">   files can never overwrite each other's keys.</span>
+
+<span class="sd">Example</span>
+<span class="sd">-------</span>
+<span class="sd">Given this directory::</span>
+
+<span class="sd">    config/</span>
+<span class="sd">        app.json     -&gt; {"debug": true}</span>
+<span class="sd">        db.toml      -&gt; host = "localhost"</span>
+<span class="sd">                        port = 5432</span>
+<span class="sd">        legacy.ini   -&gt; [paths]</span>
+<span class="sd">                        logs = /var/log</span>
+
+<span class="sd">You can read values with dotted keys::</span>
+
+<span class="sd">    config = Config("config/").load()</span>
+
+<span class="sd">    config.get("app.debug")              # True</span>
+<span class="sd">    config.get("db.host")                # "localhost"</span>
+<span class="sd">    config.get("db.timeout", 30)         # 30 (default, key is missing)</span>
+<span class="sd">    config.require("db.port")            # 5432, or raises ConfigError</span>
+<span class="sd">    config.get("legacy.paths.logs")      # "/var/log"</span>
+
+<span class="sd">Changing and saving settings</span>
+<span class="sd">----------------------------</span>
+<span class="sd">::</span>
+
+<span class="sd">    config.set("db.port", 5433)    # changes the in-memory copy only</span>
+<span class="sd">    config.save()                  # writes db.toml back to disk</span>
+
+<span class="sd">``set`` only changes memory. ``save`` writes just the files that were</span>
+<span class="sd">changed, and writes each one safely: a temporary file is written first and</span>
+<span class="sd">then swapped in, so a crash mid-save cannot leave a half-written config file.</span>
+
+<span class="sd">Saving rebuilds a file from the loaded data, so **comments and formatting in</span>
+<span class="sd">that file are lost**. Writing TOML needs the third-party ``tomli-w`` package</span>
+<span class="sd">(``pip install tomli-w``); JSON and INI need nothing extra.</span>
+
+<span class="sd">Adding a new file format</span>
+<span class="sd">------------------------</span>
+<span class="sd">Subclass ``ConfigBackend``, set ``extensions``, implement ``load`` (and</span>
+<span class="sd">``dump`` if the format should be saveable), then register it::</span>
+
+<span class="sd">    class YamlBackend(ConfigBackend):</span>
+<span class="sd">        extensions = (".yaml", ".yml")</span>
+
+<span class="sd">        def load(self, path: Path) -&gt; ConfigData:</span>
+<span class="sd">            ...</span>
+
+<span class="sd">    config = Config("config/")</span>
+<span class="sd">    config.register_backend(YamlBackend())</span>
+
+<span class="sd">Requirements</span>
+<span class="sd">------------</span>
+<span class="sd">Python 3.11+ (for the standard library ``tomllib``). On older versions,</span>
+<span class="sd">install ``tomli`` and change the import to ``import tomli as tomllib``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">configparser</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tomllib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+
+<span class="c1"># A parsed config file: keys are strings, values can be anything the format</span>
+<span class="c1"># supports (strings, numbers, booleans, lists, nested dicts, ...).</span>
+<span class="n">ConfigData</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+
+<span class="c1"># Unique marker used to tell "key is missing" apart from "key is set to None".</span>
+<span class="n">_MISSING</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Errors</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+
+
+<div class="viewcode-block" id="ConfigError">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.ConfigError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConfigError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raised when configuration cannot be loaded or a required key is missing."""</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Backends: one class per file format</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+
+
+<div class="viewcode-block" id="ConfigBackend">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.ConfigBackend">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConfigBackend</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for all file-format backends.</span>
+
+<span class="sd">    A backend has exactly one job: read a single file and return its contents</span>
+<span class="sd">    as a dict. It does not know about directories, namespaces or lookups; that</span>
+<span class="sd">    is the ``Config`` class's job.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        extensions: File extensions this backend handles, lowercase and</span>
+<span class="sd">            including the dot, e.g. ``(".json",)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">extensions</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
+
+<div class="viewcode-block" id="ConfigBackend.load">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.ConfigBackend.load">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read ``path`` and return its contents as a dict.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            path: Location of the file to read.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The parsed contents of the file.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            Exception: Any parsing or IO error. ``Config.load`` wraps these</span>
+<span class="sd">                in a ``ConfigError`` that includes the file name.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="ConfigBackend.dump">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.ConfigBackend.dump">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ConfigData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write ``data`` to ``path`` in this backend's format.</span>
+
+<span class="sd">        Optional. Backends that cannot write can leave this alone, and</span>
+<span class="sd">        ``Config.save`` will report that the format does not support saving.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            path: File to write. Any existing content is overwritten.</span>
+<span class="sd">            data: The contents to write.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: If this backend does not support writing.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not support saving"</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="JsonBackend">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.JsonBackend">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">JsonBackend</span><span class="p">(</span><span class="n">ConfigBackend</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reads ``.json`` files. The top level of the file must be an object."""</span>
+
+    <span class="n">extensions</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".json"</span><span class="p">,)</span>
+
+<div class="viewcode-block" id="JsonBackend.load">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.JsonBackend.load">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"top level of a JSON config must be an object ({...})"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span></div>
+
+
+<div class="viewcode-block" id="JsonBackend.dump">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.JsonBackend.dump">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ConfigData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+            <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="TomlBackend">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.TomlBackend">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TomlBackend</span><span class="p">(</span><span class="n">ConfigBackend</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reads ``.toml`` files."""</span>
+
+    <span class="n">extensions</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".toml"</span><span class="p">,)</span>
+
+<div class="viewcode-block" id="TomlBackend.load">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.TomlBackend.load">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
+        <span class="c1"># tomllib requires the file to be opened in binary mode.</span>
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">tomllib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TomlBackend.dump">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.TomlBackend.dump">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ConfigData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># tomllib can only read, so writing needs the tomli-w package.</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">tomli_w</span>
+        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+                <span class="s2">"Saving TOML needs the 'tomli-w' package: pip install tomli-w"</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="n">tomli_w</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="IniBackend">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.IniBackend">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IniBackend</span><span class="p">(</span><span class="n">ConfigBackend</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reads ``.ini`` and ``.cfg`` files.</span>
+
+<span class="sd">    Each ``[section]`` becomes a nested dict. Unlike JSON and TOML, INI has no</span>
+<span class="sd">    types: every value comes back as a string (``"5432"``, not ``5432``).</span>
+<span class="sd">    Convert values where you use them, e.g. ``int(config.get("db.port"))``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">extensions</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".ini"</span><span class="p">,</span> <span class="s2">".cfg"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="IniBackend.load">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.IniBackend.load">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
+        <span class="c1"># interpolation=None stops "%" in values being treated as a variable.</span>
+        <span class="n">parser</span> <span class="o">=</span> <span class="n">configparser</span><span class="o">.</span><span class="n">ConfigParser</span><span class="p">(</span><span class="n">interpolation</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">parser</span><span class="p">[</span><span class="n">name</span><span class="p">])</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parser</span><span class="o">.</span><span class="n">sections</span><span class="p">()}</span></div>
+
+
+<div class="viewcode-block" id="IniBackend.dump">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.IniBackend.dump">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ConfigData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parser</span> <span class="o">=</span> <span class="n">configparser</span><span class="o">.</span><span class="n">ConfigParser</span><span class="p">(</span><span class="n">interpolation</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">section</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">section</span><span class="si">}</span><span class="s2">' must be a [section] of key = value pairs"</span>
+                <span class="p">)</span>
+            <span class="n">parser</span><span class="p">[</span><span class="n">section</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">key</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_text</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">}</span>
+
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">file</span><span class="p">)</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_text</span><span class="p">(</span><span class="n">section</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Convert a value to the string that INI stores."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"true"</span> <span class="k">if</span> <span class="n">value</span> <span class="k">else</span> <span class="s2">"false"</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">section</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: INI can only store text, numbers and booleans"</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Config: the public interface the rest of the project uses</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+
+
+<div class="viewcode-block" id="Config">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Config</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Loads all supported config files from a directory and serves values.</span>
+
+<span class="sd">    Every file becomes a namespace named after the file (without extension),</span>
+<span class="sd">    so ``db.toml`` containing ``host = "x"`` is read as ``config.get("db.host")``.</span>
+
+<span class="sd">    Typical use is two steps: create the object, then call ``load()``.</span>
+<span class="sd">    Nothing is read from disk until ``load()`` is called.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        directory: The folder that is scanned for config files.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">backends</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ConfigBackend</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Prepare a config handler. Does not touch the disk yet.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            directory: Folder containing the config files.</span>
+<span class="sd">            backends: Backends to use. Defaults to JSON, TOML and INI.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+
+        <span class="c1"># Maps an extension (".json") to the backend that reads it.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ConfigBackend</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># Parsed contents, keyed by file name: {"db": {...}, "app": {...}}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">:</span> <span class="n">ConfigData</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># Which file each namespace came from: {"db": Path("config/db.toml")}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># Namespaces changed with set() that have not been saved yet.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">backends</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">backends</span> <span class="o">=</span> <span class="p">[</span><span class="n">JsonBackend</span><span class="p">(),</span> <span class="n">TomlBackend</span><span class="p">(),</span> <span class="n">IniBackend</span><span class="p">()]</span>
+        <span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="n">backends</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">register_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>
+
+    <span class="c1"># -- setup ------------------------------------------------------------- #</span>
+
+<div class="viewcode-block" id="Config.register_backend">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.register_backend">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="n">ConfigBackend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Teach this handler a new file format.</span>
+
+<span class="sd">        If another backend already handles one of the same extensions, the</span>
+<span class="sd">        new one replaces it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            backend: The backend to add.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">extension</span> <span class="ow">in</span> <span class="n">backend</span><span class="o">.</span><span class="n">extensions</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="p">[</span><span class="n">extension</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="n">backend</span></div>
+
+
+    <span class="c1"># -- loading ----------------------------------------------------------- #</span>
+
+<div class="viewcode-block" id="Config.load">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.load">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Config</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read every supported file in the directory.</span>
+
+<span class="sd">        Files with unsupported extensions, and sub-directories, are ignored.</span>
+<span class="sd">        Calling this again re-reads everything from disk (useful for reloads)</span>
+<span class="sd">        and discards any changes made with ``set()`` that were not saved.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``self``, so you can write ``Config("config/").load()``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConfigError: If the directory does not exist, a file cannot be</span>
+<span class="sd">                parsed, or two files share the same name (e.g. ``app.json``</span>
+<span class="sd">                and ``app.toml``).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Config directory not found: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">loaded</span><span class="p">:</span> <span class="n">ConfigData</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
+            <span class="n">backend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_backend</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>  <span class="c1"># not a file we can read, skip it</span>
+
+            <span class="n">namespace</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span>
+            <span class="k">if</span> <span class="n">namespace</span> <span class="ow">in</span> <span class="n">loaded</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Two config files share the name '</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">'. "</span>
+                    <span class="sa">f</span><span class="s2">"Rename </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> or remove the duplicate."</span>
+                <span class="p">)</span>
+
+            <span class="n">loaded</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_file</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+            <span class="n">sources</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span>
+
+        <span class="c1"># Only replace the old data once everything loaded successfully, so a</span>
+        <span class="c1"># failed reload never leaves a half-updated config.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span> <span class="o">=</span> <span class="n">loaded</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sources</span> <span class="o">=</span> <span class="n">sources</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigBackend</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the backend for ``path``, or ``None`` if it is not supported."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_file</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">ConfigBackend</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read one file, adding the file name to any error message."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">backend</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not read </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="c1"># -- reading values ---------------------------------------------------- #</span>
+
+<div class="viewcode-block" id="Config.get">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.get">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Look up a value using a dotted key.</span>
+
+<span class="sd">        The first part of the key is the file name, the rest walks into the</span>
+<span class="sd">        nested data: ``"db.connection.host"`` means file ``db``, then</span>
+<span class="sd">        ``connection``, then ``host``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            key: Dotted path to the value.</span>
+<span class="sd">            default: Returned if any part of the path does not exist.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The value found, or ``default``.</span>
+
+<span class="sd">        Note:</span>
+<span class="sd">            Keys that themselves contain a dot cannot be reached this way.</span>
+<span class="sd">        """</span>
+        <span class="n">current</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span>
+
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="n">part</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">current</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">default</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="n">part</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">current</span></div>
+
+
+<div class="viewcode-block" id="Config.require">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.require">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Like ``get``, but a missing key is an error instead of ``None``.</span>
+
+<span class="sd">        Use this for settings the program cannot run without, so it fails</span>
+<span class="sd">        early with a clear message.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            key: Dotted path to the value.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The value found.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConfigError: If the key does not exist.</span>
+<span class="sd">        """</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">_MISSING</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing required config key: '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span></div>
+
+
+    <span class="c1"># -- changing and saving values ---------------------------------------- #</span>
+
+<div class="viewcode-block" id="Config.set">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.set">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Change a value in memory. Call ``save()`` to write it to disk.</span>
+
+<span class="sd">        Uses the same dotted keys as ``get``. Missing levels below the file</span>
+<span class="sd">        name are created, so ``set("db.pool.size", 5)`` works even if</span>
+<span class="sd">        ``pool`` does not exist yet. The file itself must already exist</span>
+<span class="sd">        (it must have been found by ``load()``).</span>
+
+<span class="sd">        Always change values through ``set``. Editing a dict returned by</span>
+<span class="sd">        ``get`` would not be noticed by ``save``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            key: Dotted path, e.g. ``"db.port"``.</span>
+<span class="sd">            value: The new value.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConfigError: If the file part of the key is unknown, the key is</span>
+<span class="sd">                only a file name, or the path runs through a value that is</span>
+<span class="sd">                not a section (e.g. ``"db.port.x"`` when ``port`` is a number).</span>
+<span class="sd">        """</span>
+        <span class="n">namespace</span><span class="p">,</span> <span class="o">*</span><span class="n">path_parts</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">namespace</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">:</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"none"</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Unknown config file '</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">'. Loaded files: </span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path_parts</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot replace a whole file; use '</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">.&lt;key&gt;'"</span><span class="p">)</span>
+
+        <span class="o">*</span><span class="n">parents</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">path_parts</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parents</span><span class="p">:</span>
+            <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot set '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">': '</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">' is not a section"</span><span class="p">)</span>
+
+        <span class="n">node</span><span class="p">[</span><span class="n">last</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">namespace</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_unsaved_changes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``True`` if ``set()`` has changed something that ``save()`` has not written."""</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Config.save">
+<a class="viewcode-back" href="../../../api/delivery.config.config.html#delivery.config.config.Config.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Write every changed file back to disk.</span>
+
+<span class="sd">        Only files modified with ``set()`` are written; untouched files are</span>
+<span class="sd">        left exactly as they are. Each file is rebuilt from the loaded data,</span>
+<span class="sd">        so comments and formatting in it are lost.</span>
+
+<span class="sd">        Each file is written to a temporary ``&lt;name&gt;.tmp`` file first and then</span>
+<span class="sd">        swapped into place, so a failure never leaves a half-written config.</span>
+<span class="sd">        If one file fails, files already saved stay saved and the rest remain</span>
+<span class="sd">        unsaved, so you can fix the problem and call ``save()`` again.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The paths of the files that were written.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConfigError: If a file cannot be written, or its format does not</span>
+<span class="sd">                support saving.</span>
+<span class="sd">        """</span>
+        <span class="n">written</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">namespace</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="p">):</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sources</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">namespace</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dirty</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">namespace</span><span class="p">)</span>
+            <span class="n">written</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">written</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ConfigData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write one file via a temporary file, adding the name to any error."""</span>
+        <span class="n">backend</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+        <span class="n">temp_path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".tmp"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">backend</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">temp_path</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+            <span class="n">temp_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">temp_path</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not save </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"nothing loaded"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Config(directory=</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, files=[</span><span class="si">{</span><span class="n">files</span><span class="si">}</span><span class="s2">])"</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Ben Marples, George Dawson, Nathan Martin, Jon Lincoln-smith, Abu Bakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
