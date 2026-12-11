@@ -11,31 +11,33 @@ from .config.config import Config as io
 
 lg = logger.logging
 
+filenames = [
+    'config',
+    'gui'
+]
+
 def run():
     logger = lg
-    st = io("/config")
 
-    readHandler = st.load
+    st = io("config").load()
+    readHandler = st.get
     writeHandler = st.save
+
+    lg.debug("Reading config.toml")
 
     settings = {}
 
     if __name__ == "__main__":
         logger.info(f"Logging started: {logger=}")
 
-        logger.info("Reading settings file")
-        file = readHandler()
+        logger.info("Reading config.toml file")
+        toml = readHandler('config')
 
-        print(file)
+        logger.info("Reading gui.json file")
+        json = readHandler("gui")
 
-        if not file: # sets default 
-            logger.debug("Settings file empty, generating defaults")
-
-        settings = readHandler()
-
-        logger.debug("Starting GUI")
-
-        gui.run()
+        print(toml)
+        print(json)
 
 
 run()
