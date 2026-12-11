@@ -1,8 +1,8 @@
 """
-@Author:        Ben Marples
-@Date:          13/11/2026
-@Name:          algorithm.py
-@Description:   Flow of data is delivery_data -> delivery_digest -> algorithm_data_class
+:Author:        Ben Marples
+:Date:          13/11/2026
+:Name:          algorithm.py
+:Description:   Flow of data is delivery_data -> delivery_digest -> algorithm_data_class
 """
 
 from . import *

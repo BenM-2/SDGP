@@ -78,3 +78,8 @@ Run all commands from the project root.
     ``` 
     uv run -m source.delivery.gui.gui
     ```
+
+build docs
+```
+uv run sphinx-build -W --keep-going -b html -d docs/build/doctrees docs/source wiki
+```
