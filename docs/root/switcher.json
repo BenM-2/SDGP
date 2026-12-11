@@ -1,0 +1,13 @@
+[
+  {
+    "name": "stable",
+    "version": "stable",
+    "url": "https://benm-2.github.io/SDGP/stable/",
+    "preferred": true
+  },
+  {
+    "name": "dev (testing)",
+    "version": "dev",
+    "url": "https://benm-2.github.io/SDGP/dev/"
+  }
+]
