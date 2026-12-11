@@ -61,11 +61,6 @@ Subclass ``ConfigBackend``, set ``extensions``, implement ``load`` (and
 
     config = Config("config/")
     config.register_backend(YamlBackend())
-
-Requirements
-------------
-Python 3.11+ (for the standard library ``tomllib``). On older versions,
-install ``tomli`` and change the import to ``import tomli as tomllib``.
 """
 
 from __future__ import annotations
