@@ -4,4 +4,7 @@
 .pytest_cache/
 __pycache__/
 *.pyc
+.vscode/settings.json
 
+docs/build
+wiki/

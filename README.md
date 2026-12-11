@@ -76,3 +76,7 @@ Run all commands from the project root.
 # Usage
 
 
+build docs
+```
+uv run sphinx-build -W --keep-going -b html -d docs/build/doctrees docs/source wiki
+```

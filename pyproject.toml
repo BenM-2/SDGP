@@ -1,5 +1,5 @@
 [project]
-name = "shortest_delievery_tool"
+name = "shortest_delivery_tool"
 version = "0.1.0"
 description = ""
 requires-python = "==3.14.10"
@@ -9,12 +9,15 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "zeep>=4.3.3",
+    "tomli-w>=1.2.0",
 ]
 
 [dependency-groups]
 dev = [
+    "furo>=2025.12.19",
     "pytest>=9.2.0",
     "sphinx==9.2.0",
+    "sphinx-autodoc-typehints>=3.17.10",
 ]
 
 [tool.pyright]
