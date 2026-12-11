@@ -26,6 +26,8 @@ extensions = [
 ]
 
 autodoc_mock_imports = ["customtkinter", "tkinter"]
+autodoc_default_options = {"ignore-module-all": True}
+napoleon_use_ivar = True
 
 templates_path = ["_templates"]
 exclude_patterns = ["api/modules.rst"]
