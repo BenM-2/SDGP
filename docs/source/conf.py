@@ -28,7 +28,7 @@ extensions = [
 autodoc_mock_imports = ["customtkinter", "tkinter"]
 
 templates_path = ["_templates"]
-exclude_patterns = []
+exclude_patterns = ["api/modules.rst"]
 
 # -- Docs version (set by CI: "stable" for main, "dev" for testing) -----------
 
@@ -66,3 +66,8 @@ if docs_version == "dev":
         "This is the <b>development</b> documentation and may be unstable. "
         f"<a href='{site_root}/stable/'>View the stable docs</a>."
     )
+
+autodoc_default_options = {
+    "members": True,
+    # remove "imported-members": True
+}

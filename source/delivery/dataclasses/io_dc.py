@@ -12,13 +12,13 @@ class input_routes:
     filename: str
 
     # E.G: File input from CSV file
-    """
-    result = {
-        "shift":[{
-            "areas": ["Sectors"],
-        }]
-    } // Example of the expected structure
-    """
+    # """
+    # result = {
+    #     "shift":[{
+    #         "areas": ["Sectors"],
+    #     }]
+    # } // Example of the expected structure
+    # """
 
     result: dict[int,
                  dict[str,
