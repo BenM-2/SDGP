@@ -357,11 +357,6 @@
 
 <span class="sd">    config = Config("config/")</span>
 <span class="sd">    config.register_backend(YamlBackend())</span>
-
-<span class="sd">Requirements</span>
-<span class="sd">------------</span>
-<span class="sd">Python 3.11+ (for the standard library ``tomllib``). On older versions,</span>
-<span class="sd">install ``tomli`` and change the import to ``import tomli as tomllib``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -372,6 +367,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="c1"># A parsed config file: keys are strings, values can be anything the format</span>
 <span class="c1"># supports (strings, numbers, booleans, lists, nested dicts, ...).</span>
@@ -591,13 +588,19 @@
         <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
         <span class="n">backends</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ConfigBackend</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Prepare a config handler. Does not touch the disk yet.</span>
+<span class="w">        </span><span class="sd">"""Prepare a config handler. Does not touch the disk yet. *</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            directory: Folder containing the config files.</span>
 <span class="sd">            backends: Backends to use. Defaults to JSON, TOML and INI.</span>
+
+<span class="sd">        * Will check to make sure the config directory exists, creates it of not</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+
+        <span class="c1"># checks the config/ folder exists, creates one if not</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_configDirExists</span><span class="p">():</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span>
 
         <span class="c1"># Maps an extension (".json") to the backend that reads it.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ConfigBackend</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -615,6 +618,7 @@
             <span class="n">backends</span> <span class="o">=</span> <span class="p">[</span><span class="n">JsonBackend</span><span class="p">(),</span> <span class="n">TomlBackend</span><span class="p">(),</span> <span class="n">IniBackend</span><span class="p">()]</span>
         <span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="n">backends</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">register_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span>
+
 
     <span class="c1"># -- setup ------------------------------------------------------------- #</span>
 
@@ -687,6 +691,22 @@
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backends_by_extension</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_configDirExists</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Checks config folder exists</span>
+
+<span class="sd">        Returns True if it does,</span>
+<span class="sd">        Returns False if it doesn't</span>
+<span class="sd">        """</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="k">return</span> <span class="kc">False</span>
+
+
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_file</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">ConfigBackend</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigData</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read one file, adding the file name to any error message."""</span>
@@ -721,6 +741,7 @@
         <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="n">part</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">current</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">default</span>
+            
             <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="n">part</span><span class="p">]</span>
 
         <span class="k">return</span> <span class="n">current</span></div>
