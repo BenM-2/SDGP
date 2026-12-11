@@ -1,8 +1,8 @@
 """
-@Author:        George Dawson
-@Date:          19/11/2026
-@Name:          io_dc.py
-@Description:   This file contains custom data classes for the delivery package I/O operations
+:Author:        George Dawson
+:Date:          19/11/2026
+:Name:          io_dc.py
+:Description:   This file contains custom data classes for the delivery package I/O operations
 """
 
 from . import *
@@ -12,13 +12,13 @@ class input_routes:
     filename: str
 
     # E.G: File input from CSV file
-    """
-    result = {
-        "shift":[{
-            "areas": ["Sectors"],
-        }]
-    } // Example of the expected structure
-    """
+    # """
+    # result = {
+    #     "shift":[{
+    #         "areas": ["Sectors"],
+    #     }]
+    # } // Example of the expected structure
+    # """
 
     result: dict[int,
                  dict[str,
