@@ -72,6 +72,8 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any, ClassVar
 
+import os
+
 # A parsed config file: keys are strings, values can be anything the format
 # supports (strings, numbers, booleans, lists, nested dicts, ...).
 ConfigData = dict[str, Any]
@@ -249,13 +251,19 @@ class Config:
         directory: str | Path,
         backends: list[ConfigBackend] | None = None,
     ) -> None:
-        """Prepare a config handler. Does not touch the disk yet.
+        """Prepare a config handler. Does not touch the disk yet. *
 
         Args:
             directory: Folder containing the config files.
             backends: Backends to use. Defaults to JSON, TOML and INI.
+
+        * Will check to make sure the config directory exists, creates it of not
         """
         self.directory: Path = Path(directory)
+
+        # checks the config/ folder exists, creates one if not
+        if not self._check_configDirExists():
+            os.mkdir(self.directory)
 
         # Maps an extension (".json") to the backend that reads it.
         self._backends_by_extension: dict[str, ConfigBackend] = {}
@@ -273,6 +281,7 @@ class Config:
             backends = [JsonBackend(), TomlBackend(), IniBackend()]
         for backend in backends:
             self.register_backend(backend)
+
 
     # -- setup ------------------------------------------------------------- #
 
@@ -339,6 +348,22 @@ class Config:
             return None
         return self._backends_by_extension.get(path.suffix.lower())
 
+
+    def _check_configDirExists(self) -> bool:
+        """
+        Checks config folder exists
+
+        Returns True if it does,
+        Returns False if it doesn't
+        """
+        folder = self.directory
+
+        if os.path.exists(folder):
+            return True
+
+        return False
+
+
     @staticmethod
     def _read_file(backend: ConfigBackend, path: Path) -> ConfigData:
         """Read one file, adding the file name to any error message."""
@@ -371,6 +396,7 @@ class Config:
         for part in key.split("."):
             if not isinstance(current, dict) or part not in current:
                 return default
+            
             current = current[part]
 
         return current
