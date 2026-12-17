@@ -1,0 +1,62 @@
+name: Deploy docs
+
+on:
+  push:
+    branches: [main, testing]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: false   # never cancel a deploy halfway
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+
+      - name: Run setup script
+        run: bash setup_ubuntu.sh
+
+      - name: Pick target folder
+        id: target
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "dir=stable" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=dev" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build docs
+        env:
+          DOCS_VERSION: ${{ steps.target.outputs.dir }}
+        run: .venv/bin/python -m sphinx -W --keep-going -b html -d docs/build/doctrees docs/source wiki
+
+      - name: Deploy docs to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: wiki
+          destination_dir: ${{ steps.target.outputs.dir }}
+          keep_files: true
+
+      - name: Deploy root redirect and switcher
+        if: github.ref_name == 'main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: docs/root
+          keep_files: true

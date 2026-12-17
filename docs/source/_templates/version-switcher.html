@@ -1,0 +1,36 @@
+<div class="sidebar-tree" style="padding: 0 var(--sidebar-item-spacing-horizontal);">
+  <label for="version-select" style="font-size: var(--font-size--small);">Version</label>
+  <select id="version-select" style="width: 100%;" data-current="{{ docs_version }}">
+    <option>{{ docs_version }}</option>
+  </select>
+</div>
+<script>
+  (function () {
+    var select = document.getElementById("version-select");
+    var current = select.dataset.current;
+    var page = "{{ pagename }}.html";
+
+    fetch("{{ switcher_url }}")
+      .then(function (r) { return r.json(); })
+      .then(function (entries) {
+        select.innerHTML = "";
+        entries.forEach(function (e) {
+          var opt = document.createElement("option");
+          opt.value = e.url;
+          opt.textContent = e.name;
+          opt.dataset.version = e.version;
+          if (e.version === current) opt.selected = true;
+          select.appendChild(opt);
+        });
+      })
+      .catch(function () { /* leave the single static option */ });
+
+    select.addEventListener("change", function () {
+      var base = select.value;
+      // Try to stay on the same page in the other version, else go to its front page
+      fetch(base + page, { method: "HEAD" })
+        .then(function (r) { window.location.href = r.ok ? base + page : base; })
+        .catch(function () { window.location.href = base; });
+    });
+  })();
+</script>

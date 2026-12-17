@@ -2,7 +2,7 @@
 
 Overview
 --------
-The project uses Python's built-in logger hierarchy:
+The project uses Python's built-in logger hierarchy::
 
     delivery                  <- parent logger, owns all three output handlers
     |-- delivery.algorithm    <- one child logger per section of the project

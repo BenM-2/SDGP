@@ -14,8 +14,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "furo>=2025.12.19",
     "pytest>=9.2.0",
     "sphinx==9.2.0",
+    "sphinx-autodoc-typehints>=3.17.10",
 ]
 
 [tool.pyright]
